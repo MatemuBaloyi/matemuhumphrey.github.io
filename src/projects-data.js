@@ -1,8 +1,8 @@
 const projectsData = {
     "elsie-store": {
         title: "Elsie Store E-Commerce Website",
-        image: "images/elsiestoreimg.png",
-        images: ["images/elsiestoreimg.png"],
+        image: "images/elsiestore-home.png",
+        images: ["images/elsiestore-home.png", "images/elsiestore-product.png", "images/elsiestore-product-details.png", "images/elsiestore-cart.png"],
 
         // Description supports multiple paragraphs + bullets
         description: [

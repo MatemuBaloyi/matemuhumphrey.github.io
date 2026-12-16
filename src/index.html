@@ -165,15 +165,20 @@ document.getElementById('close-menu').addEventListener('click', function(event) 
                     </div>
                     <div class="tab-contents" id="education">
                         <ul>
-                            <li><span>University of Venda</span><br></li>
+                            <li><span>• University of Venda</span><br></li>
+                            <li>Bsc Honours in Computer Sciences</li>
+                            <li><span>Jan 2026 - Dec 2026</span></li>
+
+                            <li><span>• University of Venda</span><br></li>
                             <li>Bsc in Computer Sciences</li>
-                            <li><span>2021-2024</span></li>
+                            <li><span>Jan 2021 - Dec 2024</span></li>
                             
                         </ul>
                     </div>
                     <div class="tab-contents" id="certificates">
                         <ul>
                             <li>ALX AICE : <span>2024: February-April</span><a href="https://intranet.alxswe.com/certificates/PZYLfXCh3c"  class="Certificate_button" target="_blank" rel="noopener">Link</a></li>
+                            <li>EA Training : <span>26 August 2025</span><button type="button" class="Certificate_button" onclick="openCertificate('images/beei-certificate.jpg', 'Phase V BEEI Orientation Course certificate')">View</button></li>
                         </ul>
                     </div>
                 </div>
@@ -191,7 +196,7 @@ document.getElementById('close-menu').addEventListener('click', function(event) 
             
             <div class="portfolio_image">
               <div class="project-card" >
-                  <img src="images/elsiestoreimg.png" alt="ElsieStore e-commerce website screenshot">
+                  <img src="images/elsiestore-home.png" alt="ElsieStore e-commerce website screenshot">
                   <h3>
                      ElsieStore
                   </h3>
@@ -270,6 +275,12 @@ document.getElementById('close-menu').addEventListener('click', function(event) 
 		  </div>
 		</div>
 	  </footer>
+      <div class="certificate-modal" id="certificate-modal" onclick="closeCertificate(event)">
+        <div class="certificate-modal-content">
+          <button type="button" class="certificate-close" aria-label="Close certificate" onclick="closeCertificate()">&times;</button>
+          <img id="certificate-image" src="" alt="">
+        </div>
+      </div>
       <script src="projects-data.js"></script>
 
    <script>
@@ -297,6 +308,20 @@ document.getElementById('close-menu').addEventListener('click', function(event) 
         const sidebar = document.querySelector('.Navsidebar')
         sidebar.style.display = 'none'
     }
+    function openCertificate(src, alt) {
+        const image = document.getElementById('certificate-image')
+        image.src = src
+        image.alt = alt
+        document.getElementById('certificate-modal').classList.add('open')
+    }
+    function closeCertificate(event) {
+        // Clicking inside the image box shouldn't close it, only the backdrop or the close button
+        if (event && event.target !== event.currentTarget) return
+        document.getElementById('certificate-modal').classList.remove('open')
+    }
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') closeCertificate()
+    })
    </script>
 </body>
 </html>

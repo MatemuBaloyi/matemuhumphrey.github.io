@@ -490,6 +490,75 @@ nav .nav-list li a.active {
     background-color: var(--main-color);
     color: white;
 }
+/* Override the global button styles so it matches the <a> Link button */
+button.Certificate_button{
+    background: transparent;
+    padding: 5px 14px;
+    border: 1px solid var(--main-color);
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 500;
+    color: var(--main-color);
+    cursor: pointer;
+}
+button.Certificate_button:hover{
+    background: var(--main-color);
+    color: white;
+    transform: none;
+    box-shadow: none;
+}
+.certificate-modal{
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    background-color: rgba(0,0,0,0.8);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+.certificate-modal.open{
+    display: flex;
+    animation: fadeIn 0.3s ease;
+}
+.certificate-modal-content{
+    position: relative;
+    max-width: 900px;
+    width: 100%;
+}
+.certificate-modal-content img{
+    width: 100%;
+    max-height: 85vh;
+    object-fit: contain;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--card-shadow);
+}
+.certificate-close{
+    position: absolute;
+    top: -14px;
+    right: -14px;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    border: 1px solid var(--border-color);
+    background: var(--surface-color);
+    color: var(--font-color);
+    font-size: 1.4rem;
+    line-height: 1;
+    box-shadow: var(--card-shadow);
+    cursor: pointer;
+    transition: background var(--transition), color var(--transition);
+}
+.certificate-close:hover{
+    background: var(--main-color);
+    color: white;
+    transform: none;
+    box-shadow: var(--card-shadow);
+}
 .tab-contents{
     display: none;
 }
